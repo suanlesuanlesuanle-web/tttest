@@ -1,0 +1,14 @@
+name: Trigger Daily Bag Complaint Report
+
+on:
+  schedule:
+    # 每天北京时间 09:00 运行 (对应 UTC 时间 01:00)
+    - cron: '0 1 * * *'
+
+jobs:
+  trigger-workflow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send POST request to trigger workflow
+        run: |
+          curl -X POST "https://api.coze.cn/v1/workflow/stream_run"

@@ -11,4 +11,10 @@ jobs:
     steps:
       - name: Send POST request to trigger workflow
         run: |
-          curl -X POST "https://api.coze.cn/v1/workflow/stream_run"
+          curl -X POST "https://api.coze.cn/v1/workflow/stream_run" \
+          -H "Authorization: Bearer YOUR_PERSONAL_ACCESS_TOKEN" \
+          -H "Content-Type: application/json" \
+          -d '{
+            "workflow_id": "YOUR_WORKFLOW_ID",
+            "parameters": {}
+          }'
